@@ -48,7 +48,7 @@
   selected: true
 
 - year: "2026"
-  title: "IEEE SPS Scholarship"
+  title: "IEEE Signal Processing Society Scholarship"
   category: academic
   # 44 / nearly 300 from the official 2026 recipients announcement (linked): "44 outstanding students were
   # selected from a large field of nearly 300 qualified applicants worldwide"
@@ -65,7 +65,7 @@
 - year: "2025"
   title: "Best Student Paper Nomination"
   category: research
-  venue: "ASRU 2025"
+  venue: "IEEE ASRU 2025"
   pub: "chen2025towards"
   # 11 / 447 from the award evidence PDF (linked): one nominee per topic area, 11 candidates out of 447 submissions
   details: 'Selected <a href="docs/ASRU2025_BestStudentNom.pdf">11 out of 447 submitted papers</a> (Top 2.5%)'
