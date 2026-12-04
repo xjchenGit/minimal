@@ -19,6 +19,13 @@
   location: "Taipei, Taiwan"
   selected: true
 
+- time_desk: "Apr 2026 – Jul 2026"   # 2026-12-04: restored (was dropped in 775527f); entry as before
+  time_mob: "04/2026 – 07/2026"
+  institution: "Shanda Group"
+  role: "Research Intern (Remote)"
+  location: "Tokyo, Japan"
+  selected: true
+
 - time_desk: "Sep 2023 – Present"
   time_mob: "09/2023 – Present"
   institution: "National Taiwan University"
