@@ -14,8 +14,8 @@
 
 - time_desk: "Oct 2026 – Present"
   time_mob: "10/2026 – Present"
-  institution: "NVIDIA Academic Grant Program"
-  role: "Research Lead (Grant Recipient)"
+  institution: "NVIDIA"
+  role: "Research Collaborator (Academic Grant & Research)"   # 2026-12-05: user wording (was NVIDIA Academic Grant Program, Research Lead (Grant Recipient))
   location: "Taipei, Taiwan"
   selected: true
 
