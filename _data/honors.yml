@@ -56,10 +56,11 @@
   featured: 2
   selected: true
 
-- year: "2025"
+- year: "2025 – 26"
   title: "NTU Mr. Wen Tzu-Hsiang Memorial Scholarship"
   category: academic
-  details: "One of nine recipients at NTU"
+  # 2026-12-10: awarded again in 2026 (one of seven recipients, user-provided); merged into one row like the travel grant
+  details: "Awarded twice; one of seven recipients at NTU in 2026 (nine in 2025)"
   selected: true
 
 - year: "2025"
