@@ -1,4 +1,4 @@
-# Homepage section "Media & Talks" (index.html, after Experience). Rendered by _includes/talks-list.html.
+# Homepage section "Media & Talks" (index.html, after Selected Honors). Rendered by _includes/talks-list.html.
 # One item per topic; each `lines` entry is one occasion, on its own indented grey bullet:
 #   **<title>**
 #      • <role> · <venue> and <venue>, <tail> · <links>                    <year>

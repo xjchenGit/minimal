@@ -69,10 +69,10 @@
 }
 
 /* Highlights are one flat list (topic sub-headers dropped 2026-11-27): the first
-   card sits 20px under the "See all" note (12px padding + 8px margin), like
-   Selected Honors. The header rules below only apply if the sub-headers return. */
+   title sits 20px under the "See all" note (8px note margin + 4px padding here +
+   8px card padding), like Selected Honors. The header rules below only apply if the sub-headers return. */
 #pub-container {
-    padding-top: 12px;
+    padding-top: 4px;
 }
 
 #pub-container > h3.category-header {
@@ -624,7 +624,27 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
    "Name ›" links. .hl-meta / .hl-links are shared by both pages; the
    homepage keeps its own .hl-item spacing. */
 .hl-item {
-    margin: 0 0 30px;
+    margin: 0 0 12px;
+    padding: 8px 0 8px 16px;
+    border-left: 2px solid var(--hairline);
+    transition: border-color 0.25s var(--ease);
+}
+
+.hl-item:hover {
+    border-left-color: #c7c7cc;
+}
+
+/* Homepage cards: venue line and links share one row; the links wrap as a block */
+.hl-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 18px;
+    row-gap: 4px;
+}
+
+.hl-foot .hl-meta {
+    margin: 0;
 }
 
 .hl-meta {
@@ -708,7 +728,8 @@ h4.hl-title {
 
 @media (max-width: 768px) {
     .hl-item {
-        margin-bottom: 26px;
+        margin-bottom: 10px;
+        padding-left: 12px;
     }
 
     .hl-meta {
