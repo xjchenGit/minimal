@@ -3,7 +3,7 @@
 # Projects) or `community` (Collaborative & Community Work).
 # `year` is the paper's year, shown once in the left column (venues carry no year). `pub` (a publications.yml id) makes `venue` link to
 # that paper on publications.html. Download and star counts in `details` are typed
-# by hand, so refresh them together with the CV. Optional `role` (Core Contributor, ...)
+# by hand, so refresh them together with the CV (HF = all-time downloads; last refreshed 2026-12-17). Optional `role` (Core Contributor, ...)
 # appears after the venue; `type` (Dataset, Benchmark, Model) is kept for reference
 # and not shown. Optional `venue2` / `pub2` add a second paper. Optional `bullet`
 # states the contribution on its own line under the row.
@@ -18,7 +18,7 @@
   role: "Lead"
   link: "https://huggingface.co/datasets/CodecFake/CodecFake_Plus_Dataset"
   link_label: "HF"
-  details: "Largest proxy dataset of codec-resynthesized speech against CodecFake; 6.2K+ downloads"   # 2026-11-26: "(1.7K+ last mo.)" dropped so the row clears the year column after ", Lead" was added
+  details: "Largest proxy dataset of codec-resynthesized speech against CodecFake; 6.7K+ downloads"   # 2026-11-26: "(1.7K+ last mo.)" dropped so the row clears the year column after ", Lead" was added
 
 - year: "2024"
   title: "DFADD"
@@ -30,7 +30,7 @@
   role: "Mentor"
   link: "https://huggingface.co/datasets/isjwdu/DFADD"
   link_label: "HF"
-  details: "First deepfake dataset from diffusion/flow-matching TTS; 10K+ downloads"
+  details: "First deepfake dataset from diffusion/flow-matching TTS; 10.6K+ downloads"
 
 - year: "2024"
   title: "SingGraph"
@@ -64,7 +64,7 @@
   role: "Core Contributor"
   link: "https://github.com/kehanlu/DeSTA2.5-Audio"
   link_label: "GitHub"
-  details: "144 GitHub stars, HF model (28.9K+) and data (11.5K+ downloads)"
+  details: "144 GitHub stars, HF model (29.1K+) and data (11.7K+ downloads)"
   # bullet: "Curated training data for audio deepfake understanding as part of an audio LLM project in collaboration with NVIDIA"  # 2026-11-24: hidden, same as the CV (user request); uncomment to show
 
 - year: "2025"
@@ -77,7 +77,7 @@
   role: "Task Editor"
   link: "https://github.com/dynamic-superb/dynamic-superb"
   link_label: "GitHub"
-  details: "203 GitHub stars, 325 HF datasets (303K+ downloads)"
+  details: "203 GitHub stars, 325 HF datasets (315K+ downloads)"
   # bullet: "Reviewed and standardized community-submitted tasks for the 180-task audio understanding benchmark"  # 2026-11-24: hidden, same as the CV (user request); uncomment to show
 
 - year: "2024"
