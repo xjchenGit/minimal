@@ -82,9 +82,10 @@
 	</div>
 	<script src="assets/js/load_header.js?v=10" defer></script>
 	{% if site.goatcounter and site.goatcounter != "" and jekyll.environment == "production" %}
-	<!-- GoatCounter analytics (filters bots; real stats live at the dashboard). -->
+	<!-- GoatCounter analytics (filters bots; real stats live at the dashboard). count.js is self-hosted:
+	     gc.zgo.at is DNS-poisoned in mainland China, while *.goatcounter.com, which records the visit, is reachable. -->
 	<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count"
-		async src="//gc.zgo.at/count.js"></script>
+		async src="assets/js/goatcounter-count.js?v=1"></script>
 	{% endif %}
 </body>
 
