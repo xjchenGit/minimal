@@ -34,27 +34,16 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link href="https://fonts.googleapis.com/css?family=EB+Garamond:400,500&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/styles.css?v=60">
-	<link rel="stylesheet" href="assets/css/header.css?v=31">
+	<!-- Commissioner (flared, close to Optima) is only downloaded on devices without Optima, e.g. Windows and Android. -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:slnt,FLAR,wght@-12..0,100,400..700&display=swap">
+	<link rel="stylesheet" href="assets/css/styles.css?v=61">
+	<link rel="stylesheet" href="assets/css/header.css?v=32">
 	<link rel="stylesheet" href="assets/css/logo.css?v=2">
-	<link rel="stylesheet" href="assets/css/pubs.css?v=153">
+	<link rel="stylesheet" href="assets/css/pubs.css?v=154">
 	<link rel="stylesheet" href="assets/css/pygment_trac.css">
 	{% for css in page.extra_css %}<link rel="stylesheet" href="{{ css }}">
 	{% endfor %}
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-	<!-- Icon fonts: render-blocking-deferred via media-swap. Only used for
-	     the BibTeX copy button (fa-copy) and optional hidden social icons,
-	     so they don't need to block first paint. -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" media="print" onload="this.media='all'">
-	<noscript>
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-	</noscript>
 
 	{{ page.head_extra }}
 	{% if site.baidu_tongji and site.baidu_tongji != "" and jekyll.environment == "production" %}
@@ -85,7 +74,8 @@
 				     the widget never calls home and the visit is not counted. -->
 				<script src="assets/js/jquery-1.12.4.min.js"></script>
 				<script>window.vmap_jq = jQuery.noConflict(true);</script>
-				<script type='text/javascript' id='mapmyvisitors'
+				<!-- async: a slow map server must not hold up the deferred scripts (BibTeX, author toggle, header) -->
+				<script type='text/javascript' id='mapmyvisitors' async
 					src='https://mapmyvisitors.com/map.js?cl=dcdce1&w=300&t=tt&d=I3-sTDwGkGnW02XDmXmqkLt52swcF7TEvjTntKJpaec&co=fbfbfd&cmn=980000&cmo=005fa3&ct=2d78ad'></script>
 			</div>
 			<footer class="site-footer">

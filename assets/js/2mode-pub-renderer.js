@@ -111,11 +111,10 @@ function copyBib(id) {
     const text = pre.innerText;
 
     const showSuccess = () => {
-        const btnIcon = el.querySelector('.bib-copy-btn i');
-        if (btnIcon) {
-            const originalClass = btnIcon.className;
-            btnIcon.className = 'fa fa-check';
-            setTimeout(() => btnIcon.className = originalClass, 1500);
+        const btn = el.querySelector('.bib-copy-btn');
+        if (btn) {
+            btn.classList.add('is-copied');
+            setTimeout(() => btn.classList.remove('is-copied'), 1500);
         }
     };
 

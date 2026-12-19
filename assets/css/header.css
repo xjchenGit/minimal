@@ -59,8 +59,8 @@
 }
 
 #nav-menu a {
-    font-size: 17px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--text-muted);
     text-decoration: none;
     padding: 4px 0;
@@ -123,20 +123,15 @@
 }
 
 .hero-name {
-    font-family: Palatino, "EB Garamond", Georgia, "Times New Roman", serif;
-    font-size: 46px;
-    font-weight: 500;
+    font-size: 30px;
+    font-weight: 700;
     color: var(--text-strong);
-    line-height: 1.05;
+    line-height: 1.25;
     margin: 0 0 14px 0;
-    letter-spacing: -0.022em;
 }
 
 .hero-name-zh {
-    /* Explicit CJK serif stack so iOS doesn't fall back to PingFang (sans-serif),
-     * which mismatches the Latin Palatino in .hero-name. */
-    font-family: "Songti TC", "Songti SC", STSong, "Source Han Serif TC",
-                 "Noto Serif TC", "Noto Serif CJK TC", serif;
+    /* Sans-serif like the Latin name: the CJK fonts at the end of --font-sans apply. */
     font-weight: 400;
     font-size: 0.6em;
     color: inherit;
@@ -145,7 +140,7 @@
 }
 
 .hero-subtitle {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 400;
     color: var(--text-body);
     margin: 0 0 20px 0;
@@ -177,8 +172,8 @@
 }
 
 #about-container.hero-bio p {
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--text-body);
     margin: 0 0 14px 0;
     text-align: justify;
@@ -255,7 +250,7 @@
 }
 
 #about-container.hero-bio li {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.55;
     margin-bottom: 6px;
     color: var(--text-body);

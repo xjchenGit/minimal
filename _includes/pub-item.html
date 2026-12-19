@@ -52,7 +52,7 @@
 			<pre>{{ pub.bibtex | escape }}</pre>
 			<div class="bib-ctrl">
 				<span class="bib-copy-btn" onclick="copyBib('{{ bib_id }}')" title="Copy to Clipboard">
-					<i class="fa fa-copy"></i>
+					{% include copy-icon.html %}
 				</span>
 			</div>
 		</div>

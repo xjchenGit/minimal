@@ -24,10 +24,9 @@
 
 .pub-title {
     margin: 0 0 4px;
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     line-height: 1.3;
-    letter-spacing: -0.012em;
     color: var(--text-strong);
     text-wrap: pretty; /* same as h4.hl-title: fill the first line, no balanced halves */
 }
@@ -47,7 +46,7 @@
 
 .pub-authors u {
     color: var(--text-strong);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -61,7 +60,7 @@
 .category-header {
     margin: 32px 0 12px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--text-muted);
     font-variant-caps: all-small-caps;
     letter-spacing: 0.15em;
@@ -160,7 +159,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     }
 
     .pub-title {
-        font-size: 16px; /* matches h4.hl-title on mobile */
+        font-size: 15px; /* matches h4.hl-title on mobile */
     }
 
     .pub-authors {
@@ -228,6 +227,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 }
 
 .bib-copy-btn {
+    display: inline-flex;
     cursor: pointer;
     color: var(--text-muted);
     font-family: var(--font-sans);
@@ -241,6 +241,27 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
                 background 0.2s var(--ease),
                 border-color 0.2s var(--ease),
                 transform 0.2s var(--ease);
+}
+
+/* Inline SVG icons from _includes/copy-icon.html */
+.bib-copy-btn svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bib-copy-btn .icon-check,
+.bib-copy-btn.is-copied .icon-copy {
+    display: none;
+}
+
+.bib-copy-btn.is-copied .icon-check {
+    display: block;
 }
 
 .bib-copy-btn:hover {
@@ -274,7 +295,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     font-variant-caps: all-small-caps;
     letter-spacing: 0.18em;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--text-strong);
     margin-bottom: 14px;
 }
@@ -303,7 +324,6 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 
 .pubs-toc a.active {
     color: var(--text-strong);
-    font-weight: 600;
 }
 
 /* Below sidebar breakpoint: pin progress bar + markers to viewport bottom */
@@ -430,8 +450,6 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 
     .pubs-toc a.active {
         color: var(--text-strong);
-        font-weight: 590;
-        letter-spacing: -0.01em;
     }
 
     .pubs-toc a.active::before {
@@ -587,7 +605,6 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 
 .pubs-toc-panel a.active {
     color: var(--text-strong);
-    font-weight: 600;
 }
 
 .pubs-toc-panel .label-short {
@@ -654,7 +671,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     row-gap: 2px;
     margin: 0 0 6px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.4;
     color: var(--text-muted);
     letter-spacing: 0;
@@ -678,16 +695,11 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     color: var(--text-strong);
 }
 
-.hl-metric {
-    font-weight: 500;
-}
-
 h4.hl-title {
     margin: 0 0 4px;
-    font-size: 17px; /* matches .pub-title on publications.html */
-    font-weight: 600;
+    font-size: 16px; /* matches .pub-title on publications.html */
+    font-weight: 700;
     line-height: 1.3;
-    letter-spacing: -0.012em;
     color: var(--text-strong);
     /* Override the global heading `text-wrap: balance`: a long title should
        fill its first line like body text, not split into two even halves. */
@@ -737,7 +749,7 @@ h4.hl-title {
     }
 
     h4.hl-title {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .hl-links {

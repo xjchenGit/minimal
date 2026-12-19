@@ -6,13 +6,12 @@
   --link-hover: #00497a;
   --bg: #fbfbfd;
 
+  /* Optima on Mac/iOS; Commissioner (web font, loaded in _layouts/default.html) elsewhere.
+     The CJK fonts only cover Chinese text. */
   --font-sans:
-    -apple-system,
-    BlinkMacSystemFont,
-    "SF Pro Text",
-    "SF Pro Display",
-    "Helvetica Neue",
-    Helvetica,
+    Optima,
+    Commissioner,
+    "Segoe UI",
     Arial,
     "PingFang TC",
     "PingFang SC",
@@ -81,13 +80,11 @@ html {
 body {
   background-color: var(--bg);
   padding: 0 0 50px;
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
   font-family: var(--font-sans);
   color: var(--text-body);
   font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "kern", "liga", "calt";
 }
 
@@ -99,9 +96,8 @@ h5,
 h6 {
   font-family: var(--font-sans);
   color: var(--text-strong);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 20px;
-  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
@@ -124,7 +120,7 @@ dl {
 h1,
 h2,
 h3 {
-  line-height: 1.1;
+  line-height: 1.25;
 }
 
 h1 {
@@ -132,12 +128,15 @@ h1 {
   font-weight: 500;
 }
 
+/* Section headings: a hairline under the title separates the sections, so the gap
+   above is smaller than it was without the line (80px, mobile 48px). */
 h2 {
-  margin-top: 80px;
-  font-size: 22px;
+  margin-top: 56px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 23px;
   color: var(--text-strong);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 section h2:first-of-type {
@@ -366,8 +365,9 @@ header ul a:active {
 strong,
 b {
   color: var(--text-strong);
-  font-weight: 600;
-  /* Matches .pub-title */
+  /* Regular weight (2026-12-19): the darker colour marks the key words. Bold is kept for
+     the name, section headings, paper titles and the own name in author lists. */
+  font-weight: 400;
 }
 
 header ul li+li+li {
@@ -499,7 +499,7 @@ screen and (max-width: 960px) {
 
   h2 {
     font-size: 20px;
-    margin-top: 48px;
+    margin-top: 40px;
   }
 
   section h2:first-of-type {

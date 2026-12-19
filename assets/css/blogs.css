@@ -83,6 +83,18 @@
 
 /* 針對 MD 內第一行日期樣式 - 已由 JS 處理，移除 CSS 干擾 */
 
+/* Shares a row with the language switch, so a line under the title alone would look cut off */
+#page-title {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* Articles keep real bold; styles.css turns it off elsewhere */
+.markdown-body strong,
+.markdown-body b {
+    font-weight: 700;
+}
+
 .markdown-body h1,
 .markdown-body h2 {
     border-bottom: 1px solid #eee;

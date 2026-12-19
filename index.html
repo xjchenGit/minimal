@@ -34,8 +34,8 @@ head_extra: |
 		<li><a href="#sec-publications" data-target="sec-publications"><span class="label-full">Highlights</span></a></li>
 		<li><a href="#sec-experience" data-target="sec-experience"><span class="label-full">Experience</span></a></li>
 		<li><a href="#honors" data-target="honors"><span class="label-full">Honors</span></a></li>
-		<li><a href="#media-and-talks" data-target="media-and-talks"><span class="label-full">Media</span></a></li>
 		<li><a href="#sec-service" data-target="sec-service"><span class="label-full">Service</span></a></li>
+		<li><a href="#media-and-talks" data-target="media-and-talks"><span class="label-full">Media</span></a></li>
 	</ul>
 </nav>
 
@@ -113,12 +113,6 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 	{% include honors-list.html items=honor_items %}
 </div>
 
-<h2 id="media-and-talks">Media &amp; Talks</h2>
-<div id="talks-container">
-	{%- assign talk_items = site.data.talks | where: "selected", true %}
-	{% include talks-list.html items=talk_items %}
-</div>
-
 <h2 id="sec-service">Selected Service</h2>
 <p class="pubs-note">See all service activities on the&nbsp;<a href="service.html">Service</a>&nbsp;page.</p>
 <h3 class="category-header">Open Source Community</h3>
@@ -131,6 +125,12 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 <div id="services-container">
 	{%- assign service_items = site.data.services | where: "selected", true | where: "featured", true %}
 	{% include services-list.html items=service_items %}
+</div>
+
+<h2 id="media-and-talks">Media &amp; Talks</h2>
+<div id="talks-container">
+	{%- assign talk_items = site.data.talks | where: "selected", true %}
+	{% include talks-list.html items=talk_items %}
 </div>
 
 <script>
@@ -161,5 +161,5 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 	if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
-<script src="assets/js/2mode-pub-renderer.js?v=21" defer></script>
+<script src="assets/js/2mode-pub-renderer.js?v=22" defer></script>
 <script src="assets/js/pubs-toc.js?v=4" defer></script>
