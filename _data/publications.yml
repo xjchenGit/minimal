@@ -55,8 +55,6 @@
   authors_short: "Chien-yu Huang, Wei-Chih Chen, Shu-wen Yang, ..., <u>Xuanjun Chen</u>, ..., Shinji Watanabe, Hung-yi Lee"
   venue: "Int. Conf. Learn. Represent. (ICLR) 2025"
   venue_short: "ICLR 2025"
-  venue_notes:
-    - { text: "Accept Rate 32.08%", type: "accept-rate" }
   category: "audio-llm"
   id: "huang2025dynamic"
   selected: true
@@ -167,8 +165,6 @@
   authors_short: "Wei-Chieh Chou*, <u>Xuanjun Chen</u>*, Jian-Ren Lin, Claire Lin, Hung-yi Lee, Jyh-Shing Roger Jang"
   venue: "Conf. Lang. Model. (COLM) 2026"
   venue_short: "COLM 2026"
-  venue_notes:
-    - { text: "Accept Rate 29.1%", type: "accept-rate" }
   category: "rag"
   id: "chou2026efficient"
   selected: true
@@ -340,7 +336,6 @@
   venue: "Findings Assoc. Comput. Linguist. (ACL Findings) 2024"
   venue_short: "ACL Findings 2024"
   venue_notes:
-    - { text: "Accept Rate 22.1%", type: "accept-rate" }
     - { text: "310 GitHub Stars", type: "github-stars" }
   category: "audio-generation"
   id: "wu-etal-2024-codec"
@@ -414,8 +409,6 @@
   authors_full: "<u>Xuanjun Chen</u>*, Chia-Yu Hu*, Sung-Feng Huang, Haibin Wu, Hung-yi Lee, Jyh-Shing Roger Jang"
   authors_short: "<u>Xuanjun Chen</u>*, Chia-Yu Hu*, Sung-Feng Huang, Haibin Wu, Hung-yi Lee, Jyh-Shing Roger Jang"
   venue: 'INTERSPEECH 2026 <span class="hl-oral">(Long Oral)</span>'
-  venue_notes:
-    - { text: "Accept Rate 30%", type: "accept-rate" }
   category: "deepfake"
   id: "chen2026joint"
   selected: true
