@@ -25,7 +25,7 @@
   venue: "IEEE Trans. Audio Speech Lang. Process. (IEEE TASLP) 2026"
   venue_short: "IEEE TASLP 2026"
   venue_notes:
-    - { text: "JCR Q1, IF 5.1" }
+    - { text: "Impact Factor 5.1" }
   category: "audio-llm"
   id: "lu2026desta25"
   selected: true
@@ -141,7 +141,7 @@
   venue: "ACM Trans. Intell. Syst. Technol. (ACM TIST) 2026"
   venue_short: "ACM TIST 2026"
   venue_notes:
-    - { text: "JCR Q1, IF 10.7" }
+    - { text: "Impact Factor 10.7" }
   category: "rag"
   id: "cyli2026codarag"
   selected: true
@@ -434,7 +434,7 @@
   venue: "IEEE Trans. Audio Speech Lang. Process. (IEEE TASLP) 2026"
   venue_short: "IEEE TASLP 2026"
   venue_notes:
-    - { text: "JCR Q1, IF 5.1" }
+    - { text: "Impact Factor 5.1" }
   category: "deepfake"
   id: "chen2026codecfake"
   selected: true
