@@ -103,7 +103,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 #sec-experience,
 #sec-open-source,
 #honors,
-#media-and-talks,
+#talks-and-press,
 #sec-service {
     scroll-margin-top: 110px;
 }
@@ -114,7 +114,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     #sec-experience,
     #sec-open-source,
     #honors,
-    #media-and-talks,
+    #talks-and-press,
     #sec-service {
         scroll-margin-top: 90px;
     }
@@ -126,7 +126,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     #sec-experience,
     #sec-open-source,
     #honors,
-    #media-and-talks,
+    #talks-and-press,
     #sec-service {
         scroll-margin-top: 80px;
     }
