@@ -1,4 +1,4 @@
-# Homepage section "Media & Talks" (index.html, after Selected Honors). Rendered by _includes/talks-list.html.
+# "Talks & Press" section of service.html ("Media & Talks" on the homepage until 2026-12-19). Rendered by _includes/talks-list.html.
 # One item per topic; each `lines` entry is one occasion, on its own indented grey bullet:
 #   **<title>**
 #      • <role> · <venue> and <venue>, <tail> · <links>                    <year>
@@ -10,16 +10,7 @@
 # links with `url: soon` show as one light italic "Slides & Video coming soon"; an empty `url` hides the slot.
 # `pub` (a publications.yml id) links the title to its card on publications.html.
 # `quoted: true` puts the title in quotation marks (not used).
-# Items need `selected: true` to show. Media first (owner's choice, 2026-11-26), then talks newest first.
-
-- title: "Meet the 2026 Google PhD Fellows"   # headline of the Google.org Blog post
-  lines:
-    - role: "Media Feature"
-      year: "2026"
-      venues:
-        - { event: "Google.org Blog", link: "https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/" }
-        - { event: "Synced", aside: "機器之心", tail: ", a leading Chinese AI media outlet; 41K+ reads", link: "https://mp.weixin.qq.com/s/FQj7uirwIrVstf7XNhZyhA" }   # WeChat count seen 2026-11-26 (41.2K reads); refresh by hand
-  selected: true
+# Items need `selected: true` to show. Talks newest first, press last (owner's choice, 2026-12-19).
 
 - title: "From Detecting In-the-Wild Deepfake Speech to Knowing Why"
   lines:
@@ -59,4 +50,13 @@
       venues:
         - { event: "INTERSPEECH 2024", tail: ", Kos, Greece", link: "https://www.isca-archive.org/interspeech_2024/chen24o_interspeech.pdf",
             links: [ { name: "Slides", url: "docs/INTERSPEECH2024_SingGraph_slides.pdf" } ] }   # exported from PowerPoint by the owner, compressed with Ghostscript /ebook (4.7 MB -> 2.7 MB)
+  selected: true
+
+- title: "Meet the 2026 Google PhD Fellows"   # headline of the Google.org Blog post
+  lines:
+    - role: "Media Feature"
+      year: "2026"
+      venues:
+        - { event: "Google.org Blog", link: "https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/" }
+        - { event: "Synced", aside: "機器之心", tail: ", a leading Chinese AI media outlet; 41K+ reads", link: "https://mp.weixin.qq.com/s/FQj7uirwIrVstf7XNhZyhA" }   # WeChat count seen 2026-11-26 (41.2K reads); refresh by hand
   selected: true

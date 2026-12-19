@@ -6,15 +6,18 @@
 	<meta http-equiv="X-UA-Compatible" content="chrome=1">
 	<script>
 		if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-		if (location.hash) {
+		{% if page.page_id == 'about' %}// Media & Talks moved to the Service page (2026-12-19); CVs still link to index.html#media-and-talks.
+		if (location.hash === '#media-and-talks') {
+			location.replace('service.html#media-and-talks');
+		} else {% endif %}if (location.hash) {
 			// Pages always open at the top, except links to a paper card
-			// (honors -> publications.html#<pub id>): scroll there once fonts and
-			// author truncation have settled, so the card lands under the header.
+			// (honors -> publications.html#<pub id>) or to Media & Talks: scroll there once
+			// fonts and author truncation have settled, so the target lands under the header.
 			var hashId = decodeURIComponent(location.hash.slice(1));
 			history.replaceState(null, '', location.pathname + location.search);
 			window.addEventListener('load', function () {
 				var el = document.getElementById(hashId);
-				if (!el || !el.classList.contains('pub-item-row')) return;
+				if (!el || !(el.classList.contains('pub-item-row') || hashId === 'media-and-talks')) return;
 				(document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
 					el.scrollIntoView({ block: 'start', behavior: 'instant' });
 				});
