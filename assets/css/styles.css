@@ -213,7 +213,7 @@ section .pubs-note + h3.category-header {
 #travel-grants-container > ul:last-child,
 #academic-honors-container > ul:last-child,
 .open-source-list > ul:last-child,
-#services-container > ul:last-child,
+:is(#services-container, #outreach-container) > ul:last-child,
 :is(#talks-container, #press-container) > ul:last-child {
   margin-bottom: 0;
 }
@@ -222,7 +222,7 @@ section .pubs-note + h3.category-header {
 #travel-grants-container ul,
 #academic-honors-container ul,
 .open-source-list ul,
-#services-container ul,
+:is(#services-container, #outreach-container) ul,
 :is(#talks-container, #press-container) ul {
   line-height: 1.5;
   padding-top: 0;
@@ -232,7 +232,7 @@ section .pubs-note + h3.category-header {
 #travel-grants-container ul li,
 #academic-honors-container ul li,
 .open-source-list ul li,
-#services-container ul li,
+:is(#services-container, #outreach-container) ul li,
 :is(#talks-container, #press-container) ul li {
   margin-bottom: 8px;
 }
@@ -241,7 +241,7 @@ section .pubs-note + h3.category-header {
 #travel-grants-container ul li:first-child,
 #academic-honors-container ul li:first-child,
 .open-source-list ul li:first-child,
-#services-container ul li:first-child,
+:is(#services-container, #outreach-container) ul li:first-child,
 :is(#talks-container, #press-container) ul li:first-child {
   margin-top: 0;
 }
@@ -603,7 +603,7 @@ screen and (max-width: 480px) {
 #travel-grants-container ul,
 #academic-honors-container ul,
 .open-source-list ul,
-#services-container ul,
+:is(#services-container, #outreach-container) ul,
 :is(#talks-container, #press-container) ul {
   list-style: none;
   padding-left: 0;
@@ -615,7 +615,7 @@ screen and (max-width: 480px) {
   #travel-grants-container ul,
   #academic-honors-container ul,
   .open-source-list ul,
-  #services-container ul,
+  :is(#services-container, #outreach-container) ul,
   :is(#talks-container, #press-container) ul {
     padding-left: 0;
   }
@@ -627,7 +627,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .entry-row,
 #academic-honors-container .entry-row,
 .open-source-list .entry-row,
-#services-container .entry-row,
+:is(#services-container, #outreach-container) .entry-row,
 :is(#talks-container, #press-container) .entry-row {
   display: flex;
   justify-content: space-between;
@@ -641,7 +641,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .entry-body,
 #academic-honors-container .entry-body,
 .open-source-list .entry-body,
-#services-container .entry-body,
+:is(#services-container, #outreach-container) .entry-body,
 :is(#talks-container, #press-container) .entry-body {
   order: 1;
   flex: 1;
@@ -654,7 +654,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .entry-date,
 #academic-honors-container .entry-date,
 .open-source-list .entry-date,
-#services-container .entry-date,
+:is(#services-container, #outreach-container) .entry-date,
 :is(#talks-container, #press-container) .entry-date {
   order: 2;
   flex-shrink: 0;
@@ -668,7 +668,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .entry-sep,
 #academic-honors-container .entry-sep,
 .open-source-list .entry-sep,
-#services-container .entry-sep,
+:is(#services-container, #outreach-container) .entry-sep,
 :is(#talks-container, #press-container) .entry-sep {
   display: none;
 }
@@ -700,7 +700,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .honor-detail,
 #academic-honors-container .honor-detail,
 .open-source-list .honor-detail,
-#services-container .honor-detail,
+:is(#services-container, #outreach-container) .honor-detail,
 :is(#talks-container, #press-container) .honor-detail {
   font-size: 0.9em;
   color: var(--text-muted);
@@ -752,7 +752,7 @@ screen and (max-width: 480px) {
 #travel-grants-container .entry-main,
 #academic-honors-container .entry-main,
 .open-source-list .entry-main,
-#services-container .entry-main,
+:is(#services-container, #outreach-container) .entry-main,
 :is(#talks-container, #press-container) .entry-main {
   margin-right: 0.3em;
 }
@@ -763,7 +763,7 @@ screen and (max-width: 480px) {
   #travel-grants-container .entry-row,
   #academic-honors-container .entry-row,
   .open-source-list .entry-row,
-  #services-container .entry-row,
+  :is(#services-container, #outreach-container) .entry-row,
   :is(#talks-container, #press-container) .entry-row {
     display: inline;
   }
@@ -773,7 +773,7 @@ screen and (max-width: 480px) {
   #travel-grants-container .entry-date,
   #academic-honors-container .entry-date,
   .open-source-list .entry-date,
-  #services-container .entry-date,
+  :is(#services-container, #outreach-container) .entry-date,
   :is(#talks-container, #press-container) .entry-date {
     color: inherit;
   }
@@ -783,7 +783,7 @@ screen and (max-width: 480px) {
   #travel-grants-container .entry-sep,
   #academic-honors-container .entry-sep,
   .open-source-list .entry-sep,
-  #services-container .entry-sep,
+  :is(#services-container, #outreach-container) .entry-sep,
   :is(#talks-container, #press-container) .entry-sep {
     display: inline;
   }

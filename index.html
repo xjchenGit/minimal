@@ -34,7 +34,7 @@ head_extra: |
 		<li><a href="#sec-publications" data-target="sec-publications"><span class="label-full">Highlights</span></a></li>
 		<li><a href="#sec-experience" data-target="sec-experience"><span class="label-full">Experience</span></a></li>
 		<li><a href="#honors" data-target="honors"><span class="label-full">Honors</span></a></li>
-		<li><a href="#sec-service" data-target="sec-service"><span class="label-full">Service</span></a></li>
+		<li><a href="#sec-service" data-target="sec-service"><span class="label-full">Service &amp; Outreach</span></a></li>
 	</ul>
 </nav>
 
@@ -112,8 +112,8 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 	{% include honors-list.html items=honor_items %}
 </div>
 
-<h2 id="sec-service">Selected Service</h2>
-<p class="pubs-note">See all service activities on the&nbsp;<a href="service.html">Service</a>&nbsp;page, and media and talks on the&nbsp;<a href="talks.html">Outreach</a>&nbsp;page.</p>
+<h2 id="sec-service">Selected Service and Outreach</h2>
+<p class="pubs-note">See full lists on the&nbsp;<a href="service.html">Service</a> and&nbsp;<a href="talks.html">Outreach</a>&nbsp;pages.</p>
 <h3 class="category-header">Open Source Community</h3>
 <div class="open-source-list">
 	{%- comment -%} Lead projects first, then community work (open_source.yml order); service.html keeps the two groups apart {%- endcomment -%}
@@ -124,6 +124,12 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 <div id="services-container">
 	{%- assign service_items = site.data.services | where: "selected", true | where: "featured", true %}
 	{% include services-list.html items=service_items %}
+</div>
+<h3 class="category-header">Media &amp; Talks</h3>
+<div id="outreach-container">
+	{%- comment -%} 2026-12-23: one-line versions of the talks.yml items that have a `home` entry {%- endcomment -%}
+	{%- assign outreach_items = site.data.talks | where: "selected", true | where_exp: "t", "t.home" | sort: "home.rank" %}
+	{% include outreach-home.html items=outreach_items %}
 </div>
 
 <script>

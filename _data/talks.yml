@@ -11,16 +11,19 @@
 # `pub` (a publications.yml id) links the title to its card on publications.html.
 # `quoted: true` puts the title in quotation marks (not used).
 # `category` picks the group on talks.html (2026-12-23): `talk` (Talks & Oral Presentations) or `press` (Media & Press).
+# `home` = one-line version for the homepage ("Selected Service and Outreach", sorted by `rank`): **<role>**, <venue> <detail> <year>.
+# Role, venue names / links and year come from the item's first line; `detail` defaults to the title.
 # Items need `selected: true` to show. Newest first within each group.
 
 - title: "From Detecting In-the-Wild Deepfake Speech to Knowing Why"
   category: talk
+  home: { rank: 2 }
   lines:
     - role: "Invited Talk"
       year: "2027"   # changed from 2026 by the owner, 2026-12-23; add a link to the event page if there is one
       venues:
         # AboutUs: started 2019 by Acad. Zhang Bo, Prof. Tang Jie, Prof. Li Juanzi et al.; it does not say "founded by Tsinghua University"
-        - { event: "AI TIME", tail: ", an academic community founded by young CS scholars at Tsinghua Univ.", link: "https://www.aitime.cn/AboutUs#about",
+        - { event: "AI TIME Community", tail: ", founded by young CS scholars at Tsinghua Univ.", link: "https://www.aitime.cn/AboutUs#about",
             hover: "AI TIME is an academic community founded by young scholars from Tsinghua University's Department of Computer Science to promote scientific discourse on artificial intelligence",
             links: [ { name: "Slides", url: "soon" }, { name: "Video", url: "soon" } ] }   # TODO: slide and recording URLs
   selected: true
@@ -58,6 +61,7 @@
 
 - title: "Catching Codec-Based Deepfakes: CodecFake+ and Beyond"
   category: press
+  home: { rank: 1, detail: "CodecFake+ and Beyond (forthcoming)" }   # drop "(forthcoming)" once published
   lines:
     - role: "Student Spotlight"
       year: "2027"   # forthcoming (2026-12-23); once published, add the link and drop the "forthcoming" tail
@@ -67,6 +71,7 @@
 
 - title: "Meet the 2026 Google PhD Fellows"   # headline of the Google.org Blog post
   category: press
+  home: { rank: 3 }
   lines:
     - role: "Media Feature"
       year: "2026"

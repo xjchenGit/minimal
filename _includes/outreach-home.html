@@ -1,0 +1,11 @@
+{%- comment -%}
+Homepage one-line version of the Outreach items (from _data/talks.yml), same row layout as services-list.html:
+  **<role>**, <venue> and <venue>  <detail or title>      <year>
+Usage: {% include outreach-home.html items=outreach_items %}
+{%- endcomment -%}
+<ul>
+	{%- for item in include.items -%}
+	{%- assign line = item.lines | first %}
+	<li><span class="entry-row"><span class="entry-date">{{ line.year }}</span><span class="entry-sep">: </span><span class="entry-body"><span class="entry-main"><b>{{ line.role }}</b>, {% for v in line.venues %}{% unless forloop.first %} and {% endunless %}{% if v.link %}<a href="{{ v.link }}">{{ v.event }}</a>{% else %}{{ v.event }}{% endif %}{% if v.aside %} ({{ v.aside }}){% endif %}{% endfor %}</span> <span class="honor-detail">{{ item.home.detail | default: item.title }}</span></span></span></li>
+	{%- endfor %}
+</ul>
