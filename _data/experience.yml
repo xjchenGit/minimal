@@ -17,7 +17,7 @@
   time_mob: "10/2026 – Present"
   institution: "NVIDIA"
   icon: "nvidia"
-  role: "Research Collaborator (Academic Grant & Research)"   # 2026-12-05: user wording (was NVIDIA Academic Grant Program, Research Lead (Grant Recipient))
+  role: "Research Collaborator"   # 2026-12-23: user dropped "(Academic Grant & Research)" (before 2026-12-05: NVIDIA Academic Grant Program, Research Lead (Grant Recipient))
   location: "Taipei, Taiwan"
   selected: true
 

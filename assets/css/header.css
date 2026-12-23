@@ -223,6 +223,13 @@
     color: var(--link);
 }
 
+/* The internship call-out always has its own line (phones: inline, see the 480px block). As a block it also ends
+   the line above, which justify then leaves alone. This used to be done by a script, so the line above was
+   stretched for a moment on every page load (2026-12-23). */
+#about-container #bio-internship {
+    display: block;
+}
+
 /* Closing call-out + contact line: justified to match the bio paragraphs */
 #about-container.hero-bio p.hero-contact-text {
     text-align: justify;
@@ -451,9 +458,9 @@
     }
 
     /* 2026-11-01: on phones the internship call-out flows with the bio text instead of starting its own
-       line (the about.yml inline style is inline-block, hence !important; index.html skips the <br> fix) */
+       line */
     #about-container #bio-internship {
-        display: inline !important;
+        display: inline;
     }
 }
 

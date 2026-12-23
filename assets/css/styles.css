@@ -672,31 +672,37 @@ screen and (max-width: 480px) {
 
 /* Experience: logo, then institution over grey role lines; each date on the right (under its role on phones).
    A date column before the role was tried and reverted on 2026-12-23 (user) */
+/* First section on the homepage: no note under this heading, so keep the normal gap on phones
+   (section h2:first-of-type cuts it to 8px there) */
+section h2#sec-experience {
+  margin-bottom: 20px;
+}
+
 #experience-container .exp-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  column-gap: 14px;
-  margin-bottom: 16px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 16px;
+  margin-bottom: 24px;
 }
 
 #experience-container .exp-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  margin-top: 6px;
+  height: 34px;
+  margin-top: 7px;
 }
 
 /* !important: the shared icons carry inline sizes and margins meant for running text */
 #experience-container .exp-logo > * {
-  width: 32px !important;
-  height: 32px !important;
+  width: 34px !important;
+  height: 34px !important;
   margin: 0 !important;
   object-fit: contain;
 }
 
 #experience-container .exp-inst {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-strong);
 }
 
@@ -716,34 +722,68 @@ screen and (max-width: 480px) {
 
 #experience-container .exp-date {
   white-space: nowrap;
+  color: #86868b;
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 768px) {
   #experience-container .exp-row {
-    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-columns: 30px minmax(0, 1fr);
     column-gap: 12px;
   }
 
   #experience-container .exp-logo {
-    height: 28px;
-    margin-top: 4px;
+    height: 30px;
+    margin-top: 5px;
   }
 
   #experience-container .exp-logo > * {
-    width: 28px !important;
-    height: 28px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
 }
 
-/* Phones: no room for the date beside the role, so it goes right under it */
+/* Indented to line up with the paper titles in Research Highlights below; flush on phones, where the
+   Ph.D. line only just fits */
+@media (min-width: 601px) {
+  #experience-container .exp-row {
+    margin-left: 18px;
+  }
+}
+
+/* Phones: the degree or role on its own darker line, then one light line with date, GPA and note.
+   .exp-role dissolves (display: contents) so the date can sit before the GPA. */
 @media (max-width: 600px) {
+  #experience-container .exp-row {
+    margin-bottom: 28px;
+  }
+
   #experience-container .exp-line {
-    display: block;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 0.35em;
+    margin-top: 3px;
+    font-size: 13px;
+    color: #86868b;
   }
 
   #experience-container .exp-line + .exp-line {
-    margin-top: 6px;
+    margin-top: 12px;
+  }
+
+  #experience-container .exp-role {
+    display: contents;
+  }
+
+  #experience-container .exp-title {
+    flex: 0 0 100%;
+    font-size: 14px;
+    color: var(--text-body);
+    text-wrap: pretty;
+  }
+
+  #experience-container .exp-extra {
+    order: 1;
   }
 }
 

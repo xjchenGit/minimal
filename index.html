@@ -31,8 +31,8 @@ head_extra: |
 	<div class="pubs-toc-title">TOC</div>
 	<ul>
 		<li><a href="#sec-about" data-target="sec-about"><span class="label-full">Biography</span></a></li>
-		<li><a href="#sec-publications" data-target="sec-publications"><span class="label-full">Highlights</span></a></li>
 		<li><a href="#sec-experience" data-target="sec-experience"><span class="label-full">Experience</span></a></li>
+		<li><a href="#sec-publications" data-target="sec-publications"><span class="label-full">Highlights</span></a></li>
 		<li><a href="#honors" data-target="honors"><span class="label-full">Honors</span></a></li>
 		<li><a href="#sec-service" data-target="sec-service"><span class="label-full">Service &amp; Outreach</span></a></li>
 	</ul>
@@ -74,26 +74,6 @@ head_extra: |
 	</div>
 </div>
 
-<h2 id="sec-publications">Research Highlights</h2>
-<p class="pubs-note">See all on <a href="https://scholar.google.com/citations?user=ZDVOXd4AAAAJ&hl=en" target="_blank">Google Scholar</a> or <a href="publications.html">browse&nbsp;by&nbsp;topic</a>.</p>
-<div id="pub-container">
-{%- comment -%} Order comes from selected_paper.yml; membership requires `selected: true` in publications.yml.
-2026-11-27: one flat list with no topic sub-headers (the topics stay on publications.html). To bring them back:
-<h3 class="category-header">{% if group.title_short %}<span class="desk-text">{{ group.title | escape }}</span><span class="mob-text">{{ group.title_short | escape }}</span>{% else %}{{ group.title | escape }}{% endif %}</h3>
-right after the `for group` line, and set #pub-container padding-top in pubs.css back to 20px. {%- endcomment -%}
-{%- for group in site.data.selected_paper.groups %}
-{%- for pub_id in group.papers -%}
-{%- assign matching = site.data.publications | where: "id", pub_id -%}
-{%- if matching.size > 0 -%}
-{%- assign pub = matching | first -%}
-{%- if pub.selected %}
-{% include highlight-item.html pub=pub %}
-{%- endif -%}
-{%- endif -%}
-{%- endfor -%}
-{%- endfor %}
-</div>
-
 <h2 id="sec-experience">Experience</h2>
 <div id="experience-container">
 	<ul>
@@ -113,7 +93,7 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 				<div class="exp-inst">{{ item.institution }}</div>
 		{%- endif %}
 				<div class="exp-line">
-					<div class="exp-role">{{ item.role }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}{% if item.location %}, {{ item.location }}{% endif %}{% if item.gpa %} <span class="exp-extra">&middot;&nbsp;GPA {{ item.gpa }}</span>{% endif %}{% if item.note %} <span class="exp-extra">&middot;&nbsp;{{ item.note }}</span>{% endif %}</div>
+					<div class="exp-role"><span class="exp-title">{{ item.role }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}{% if item.location %}, {{ item.location }}{% endif %}</span>{% if item.gpa %} <span class="exp-extra">&middot;&nbsp;GPA {{ item.gpa }}</span>{% endif %}{% if item.note %} <span class="exp-extra">&middot;&nbsp;{{ item.note }}</span>{% endif %}</div>
 					<div class="exp-date">{{ item.time_desk }}</div>
 				</div>
 		{%- if forloop.last %}
@@ -123,6 +103,26 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 		{%- assign prev_inst = item.institution %}
 		{%- endfor %}
 	</ul>
+</div>
+
+<h2 id="sec-publications">Research Highlights</h2>
+<p class="pubs-note">See all on <a href="https://scholar.google.com/citations?user=ZDVOXd4AAAAJ&hl=en" target="_blank">Google Scholar</a> or <a href="publications.html">browse&nbsp;by&nbsp;topic</a>.</p>
+<div id="pub-container">
+{%- comment -%} Order comes from selected_paper.yml; membership requires `selected: true` in publications.yml.
+2026-11-27: one flat list with no topic sub-headers (the topics stay on publications.html). To bring them back:
+<h3 class="category-header">{% if group.title_short %}<span class="desk-text">{{ group.title | escape }}</span><span class="mob-text">{{ group.title_short | escape }}</span>{% else %}{{ group.title | escape }}{% endif %}</h3>
+right after the `for group` line, and set #pub-container padding-top in pubs.css back to 20px. {%- endcomment -%}
+{%- for group in site.data.selected_paper.groups %}
+{%- for pub_id in group.papers -%}
+{%- assign matching = site.data.publications | where: "id", pub_id -%}
+{%- if matching.size > 0 -%}
+{%- assign pub = matching | first -%}
+{%- if pub.selected %}
+{% include highlight-item.html pub=pub %}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor %}
 </div>
 
 <h2 id="honors">Selected Honors</h2>
@@ -153,33 +153,5 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 	{% include outreach-home.html items=outreach_items %}
 </div>
 
-<script>
-/* 2026-10-31: the internship call-out (#bio-internship, inline-block) stays whole. When it does not fit on
-   the last text line it drops to the next line; a <br> is then put in front of it so the line above ends
-   with a forced break and is not stretched by text-align: justify. Re-checked on resize and after fonts load.
-   2026-11-01: on phones (<= 480px) the call-out is display: inline and simply continues the paragraph. */
-(function () {
-	var s = document.getElementById('bio-internship');
-	if (!s) return;
-	var br = document.createElement('br');
-	function lastCharRect(node) {
-		while (node && !(node.nodeType === 3 && node.textContent.trim()) && !(node.nodeType === 1 && node.textContent.trim())) node = node.previousSibling;
-		if (!node) return null;
-		var r = document.createRange();
-		if (node.nodeType === 1) { r.selectNodeContents(node); var rs = r.getClientRects(); return rs[rs.length - 1] || null; }
-		var t = node.textContent.replace(/\s+$/, ''); r.setStart(node, t.length - 1); r.setEnd(node, t.length);
-		return r.getBoundingClientRect();
-	}
-	function fit() {
-		if (br.parentNode) br.parentNode.removeChild(br);
-		if (getComputedStyle(s).display === 'inline') return;  /* phones: plain inline text (header.css), no forced break */
-		var prev = lastCharRect(s.previousSibling);
-		if (prev && s.getBoundingClientRect().top > prev.bottom - 2) s.parentNode.insertBefore(br, s);
-	}
-	fit();
-	window.addEventListener('resize', fit);
-	if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-})();
-</script>
 <script src="assets/js/2mode-pub-renderer.js?v=22" defer></script>
 <script src="assets/js/pubs-toc.js?v=4" defer></script>

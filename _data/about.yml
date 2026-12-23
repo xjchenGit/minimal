@@ -14,7 +14,7 @@ bio: |
   Hello! I am a Ph.D. candidate at [National Taiwan University](https://www.ntu.edu.tw/english/), advised by <span class="bio-highlight">[Hung-yi&nbsp;Lee](https://speech.ee.ntu.edu.tw/~hylee/index.php)</span> and <span class="bio-highlight">[Jyh-Shing&nbsp;Roger&nbsp;Jang](http://mirlab.org/jang/cv/cv.asp)</span>.
   My research focuses on the intersection of Large Language Models and Speech/Audio Processing, specifically audio understanding and generation, along with agentic LLMs.
   I have earned a best paper award (ROCLING&nbsp;’25) and nominations (<span style="white-space: nowrap">[ASRU&nbsp;’25](docs/ASRU2025_BestStudentNom.pdf){: .bio-ul}</span>, ISCSLP&nbsp;’26), as well as honors like <span style="white-space: nowrap">:icon-nvidia:&nbsp;[NVIDIA Academic Grant](https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/){: .bio-ul}</span> and <span style="white-space: nowrap">:icon-sps:&nbsp;[IEEE SPS Scholarship](https://signalprocessingsociety.org/our-story/news-updates/2026/11/congratulations-2026-sps-scholarship-recipients){: .bio-ul}</span> in 2026. -->
-  <span id="bio-internship" class="bio-highlight" style="display: inline-block">I am actively looking for a 2027 research internship!</span>
+  <span id="bio-internship" class="bio-highlight">I am actively looking for a 2027 research internship!</span>
 
 intro: |
   
