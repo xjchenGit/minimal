@@ -15,7 +15,7 @@
 # Role, venue names / links and year come from the item's first line; `detail` defaults to the title.
 # Items need `selected: true` to show. Newest first within each group.
 
-- title: "From Detecting In-the-Wild Deepfake Speech to Knowing Why"
+- title: "From Building Effective yet Efficient RAG Systems to Agentic Benchmark Generation"   # 2026-12-23: was "From Detecting In-the-Wild Deepfake Speech to Knowing Why" (owner)
   category: talk
   home: { rank: 2 }
   lines:
