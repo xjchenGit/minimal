@@ -622,10 +622,6 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
         display: none;
     }
 
-    body.page-publications .pubs-toc-menu {
-        display: block;
-    }
-
     /* The chip row no longer covers the header hairline here */
     body.page-publications #sidebar.is-scrolled {
         border-bottom-color: var(--hairline);

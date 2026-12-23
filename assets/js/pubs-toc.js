@@ -9,7 +9,7 @@
 
 	const ul = toc.querySelector('ul');
 
-	// Phone: section menu in the top nav bar (shown by CSS at <=480px)
+	// Section menu in the top nav bar (homepage at 481-1620px; hidden by CSS on phones)
 	const navBar = document.getElementById('topnav-content');
 	const menuLinks = [];
 	if (navBar) {

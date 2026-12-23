@@ -457,10 +457,15 @@
     }
 }
 
-/* 2026-12-23: five tabs since Outreach was added; tighter gaps, and "Publications" shortened to "Pubs" (.nav-long),
-   so they stay inside the text column (and clear of the menu button) on narrow phones. */
-@media (max-width: 400px) {
+/* 2026-12-23: five tabs since Outreach was added. On every phone width "Publications" is shortened to "Pubs"
+   (.nav-long), and the topics menu button is hidden (user: no dropdown on phones). */
+@media (max-width: 480px) {
     #nav-menu .nav-long { display: none; }
+    #topnav-content .pubs-toc-menu { display: none; }
+}
+
+/* Narrow phones: tabs share the remaining width evenly so they stay inside the text column. */
+@media (max-width: 400px) {
     #nav-menu { gap: 0 !important; justify-content: space-between; width: 100%; }
     #nav-menu a { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; font-size: clamp(12px, 3.7vw, 14px) !important; }
 }
