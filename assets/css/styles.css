@@ -66,6 +66,7 @@
 
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --hairline: rgba(0, 0, 0, 0.08);
+  --page-width: 976px; /* header, content and side TOC; was 1080px until 2026-12-23. From 970px up, each award link in the bio stays on one line */
 }
 
 html {
@@ -404,7 +405,7 @@ header ul a strong {
 
 section {
   display: block;
-  max-width: 1080px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 28px 80px 50px;
   min-width: 0;
@@ -622,7 +623,6 @@ screen and (max-width: 480px) {
 }
 
 /* Right-aligned dates for Experience / Honors / Services (desktop only) */
-#experience-container .entry-row,
 #honors-container .entry-row,
 #travel-grants-container .entry-row,
 #academic-honors-container .entry-row,
@@ -636,7 +636,6 @@ screen and (max-width: 480px) {
   width: 100%;
 }
 
-#experience-container .entry-body,
 #honors-container .entry-body,
 #travel-grants-container .entry-body,
 #academic-honors-container .entry-body,
@@ -649,7 +648,6 @@ screen and (max-width: 480px) {
   /* No indent: rows sit flush with the section heading, like the highlight cards */
 }
 
-#experience-container .entry-date,
 #honors-container .entry-date,
 #travel-grants-container .entry-date,
 #academic-honors-container .entry-date,
@@ -663,7 +661,6 @@ screen and (max-width: 480px) {
   font-variant-numeric: tabular-nums;
 }
 
-#experience-container .entry-sep,
 #honors-container .entry-sep,
 #travel-grants-container .entry-sep,
 #academic-honors-container .entry-sep,
@@ -673,16 +670,81 @@ screen and (max-width: 480px) {
   display: none;
 }
 
-#experience-container .entry-gpa {
-  font-size: 0.85em;
-  color: #86868b;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+/* Experience: logo, then institution over grey role lines; each date on the right (under its role on phones).
+   A date column before the role was tried and reverted on 2026-12-23 (user) */
+#experience-container .exp-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 14px;
+  margin-bottom: 16px;
 }
-/* A note before the GPA (e.g. 3-time Dean's List) gets the same gap as .entry-main's 0.3em right margin
-   (0.35em here = 0.3em of the larger parent font, since .entry-gpa is 0.85em) */
-#experience-container .entry-gpa:not(:last-child) {
-  margin-right: 0.35em;
+
+#experience-container .exp-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin-top: 6px;
+}
+
+/* !important: the shared icons carry inline sizes and margins meant for running text */
+#experience-container .exp-logo > * {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  object-fit: contain;
+}
+
+#experience-container .exp-inst {
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+#experience-container .exp-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+#experience-container .exp-extra {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#experience-container .exp-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  #experience-container .exp-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  #experience-container .exp-logo {
+    height: 28px;
+    margin-top: 4px;
+  }
+
+  #experience-container .exp-logo > * {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* Phones: no room for the date beside the role, so it goes right under it */
+@media (max-width: 600px) {
+  #experience-container .exp-line {
+    display: block;
+  }
+
+  #experience-container .exp-line + .exp-line {
+    margin-top: 6px;
+  }
 }
 
 /* Honors linked to a paper look exactly like unlinked ones */
@@ -747,7 +809,6 @@ screen and (max-width: 480px) {
 /* Gap between the bold title (.entry-main) and its grey detail / GPA lives on
    the title's right margin, not the detail's left margin, so when the detail
    wraps onto the next line it starts flush left under the title. */
-#experience-container .entry-main,
 #honors-container .entry-main,
 #travel-grants-container .entry-main,
 #academic-honors-container .entry-main,
@@ -758,7 +819,6 @@ screen and (max-width: 480px) {
 }
 
 @media (max-width: 768px) {
-  #experience-container .entry-row,
   #honors-container .entry-row,
   #travel-grants-container .entry-row,
   #academic-honors-container .entry-row,
@@ -768,7 +828,6 @@ screen and (max-width: 480px) {
     display: inline;
   }
 
-  #experience-container .entry-date,
   #honors-container .entry-date,
   #travel-grants-container .entry-date,
   #academic-honors-container .entry-date,
@@ -778,7 +837,6 @@ screen and (max-width: 480px) {
     color: inherit;
   }
 
-  #experience-container .entry-sep,
   #honors-container .entry-sep,
   #travel-grants-container .entry-sep,
   #academic-honors-container .entry-sep,

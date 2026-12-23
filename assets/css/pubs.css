@@ -281,7 +281,7 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
 .pubs-toc {
     position: fixed;
     top: 235px;
-    left: calc(50% + 540px + 32px);
+    left: calc(50% + var(--page-width) / 2 + 32px);
     width: 220px;
     text-align: left;
     border-left: 1px solid var(--hairline);

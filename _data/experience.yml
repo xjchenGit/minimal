@@ -4,17 +4,19 @@
 # - time_desk: Desktop view time string
 # - time_mob: Mobile view time string
 # - institution: Organization or University (bold, shown first)
+# - icon: (Optional) key in _data/icons.yml, shown before the institution
 # - role: Role title or degree, plain weight
 # - major_desk: (Optional) Academic major for desktop view
 # - major_mob: (Optional) Academic major for mobile view
 # - location: (Optional) City, Country
-# - note: (Optional) short honor shown before the GPA in the same de-emphasized style (e.g. 3-time Dean’s List)
-# - gpa: (Optional) GPA string, rendered de-emphasized at end
+# - note: (Optional) short honor shown after the GPA (e.g. 3-time Dean’s List)
+# - gpa: (Optional) GPA string, shown after the major
 # - selected: true/false
 
 - time_desk: "Oct 2026 – Present"
   time_mob: "10/2026 – Present"
   institution: "NVIDIA"
+  icon: "nvidia"
   role: "Research Collaborator (Academic Grant & Research)"   # 2026-12-05: user wording (was NVIDIA Academic Grant Program, Research Lead (Grant Recipient))
   location: "Taipei, Taiwan"
   selected: true
@@ -22,6 +24,7 @@
 - time_desk: "Sep 2023 – Present"
   time_mob: "09/2023 – Present"
   institution: "National Taiwan University"
+  icon: "ntu"
   role: "Ph.D."
   major_desk: "Communication Engineering"
   major_mob: "Communication Eng."
@@ -31,8 +34,9 @@
 - time_desk: "Jan 2023"
   time_mob: "01/2023"
   institution: "National Taiwan University"
+  icon: "ntu"
   role: "M.S."
-  major_desk: "Computer Science and Information Engineering (CSIE)"
+  major_desk: "Computer Science and Information Engineering"
   major_mob: "CSIE"
   gpa: "4.19/4.3"
   selected: true
@@ -40,8 +44,9 @@
 - time_desk: "Jun 2020"
   time_mob: "06/2020"
   institution: "National Taiwan University of Science and Technology"
+  icon: "ntust"
   role: "B.S."
-  major_desk: "CSIE"
+  major_desk: "Computer Science and Information Engineering"
   major_mob: "CSIE"
   note: "3-time Dean’s List"  # 2026-11-24: same as the CV B.S. line (user request); the Dean’s List honor row is now on the honors page only
   gpa: "4.11/4.3"

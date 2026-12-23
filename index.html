@@ -98,8 +98,29 @@ right after the `for group` line, and set #pub-container padding-top in pubs.css
 <div id="experience-container">
 	<ul>
 		{%- assign exp_items = site.data.experience | where: "selected", true -%}
+		{%- comment -%} 2026-12-23: logo, institution, then one line per role with its date. Consecutive rows with the
+		same institution (NTU Ph.D. and M.S.) share one logo and name {%- endcomment %}
+		{%- assign prev_inst = "" %}
 		{%- for item in exp_items %}
-		<li><span class="entry-row"><span class="entry-date"><span class="desk-text">{{ item.time_desk }}</span><span class="mob-text">{{ item.time_mob }}</span></span><span class="entry-sep">: </span><span class="entry-body"><span class="entry-main"><b>{{ item.institution }}</b>, {{ item.role }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span>{% if item.major_mob %}<span class="mob-text">{{ item.major_mob }}</span>{% endif %}{% endif %}{% if item.location %}, {{ item.location }}{% endif %}</span>{% if item.note %} <span class="entry-gpa">&middot;&nbsp; {{ item.note }}</span>{% endif %}{% if item.gpa %} <span class="entry-gpa">&middot;&nbsp; GPA {{ item.gpa }}</span>{% endif %}</span></span></li>
+		{%- if item.institution != prev_inst %}
+		{%- unless forloop.first %}
+			</div>
+		</li>
+		{%- endunless %}
+		<li class="exp-row">
+			<span class="exp-logo" aria-hidden="true">{% if item.icon %}{{ site.data.icons[item.icon] }}{% endif %}</span>
+			<div class="exp-body">
+				<div class="exp-inst">{{ item.institution }}</div>
+		{%- endif %}
+				<div class="exp-line">
+					<div class="exp-role">{{ item.role }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}{% if item.location %}, {{ item.location }}{% endif %}{% if item.gpa %} <span class="exp-extra">&middot;&nbsp;GPA {{ item.gpa }}</span>{% endif %}{% if item.note %} <span class="exp-extra">&middot;&nbsp;{{ item.note }}</span>{% endif %}</div>
+					<div class="exp-date">{{ item.time_desk }}</div>
+				</div>
+		{%- if forloop.last %}
+			</div>
+		</li>
+		{%- endif %}
+		{%- assign prev_inst = item.institution %}
 		{%- endfor %}
 	</ul>
 </div>

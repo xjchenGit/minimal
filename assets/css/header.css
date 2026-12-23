@@ -33,7 +33,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    max-width: 1080px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 22px 80px 18px;
 }
