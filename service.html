@@ -1,13 +1,12 @@
 ---
 page_id: service
 title_full: "Xuanjun Chen - Service"
-description: "Open-source projects, talks and press, and professional service of Xuanjun Chen, Ph.D. candidate at National Taiwan University."
+description: "Open-source projects and professional service of Xuanjun Chen, Ph.D. candidate at National Taiwan University."
 og_url: "https://xjchen.tech/service.html"
 og_type: profile
 ---
 {%- comment -%} 2026-11-26: split out of misc.html; the homepage "Selected Service" uses the same two groups.
-2026-12-19: Media & Talks moved here from the homepage; titled "Talks & Press" since. The CV links to service#talks-and-press;
-default.html keeps the older links working (#media-and-talks, and both names on index.html). {%- endcomment %}
+2026-12-23: Media & Talks (here since 2026-12-19) moved to its own page, talks.html; default.html redirects service#talks-and-press there (the CV links to it). {%- endcomment %}
 
 <h2 id="sec-open-source">Open Source Community</h2>
 <h3 class="category-header">Lead &amp; Mentored Projects</h3>
@@ -19,12 +18,6 @@ default.html keeps the older links working (#media-and-talks, and both names on 
 <div class="open-source-list">
 	{%- assign community_items = site.data.open_source | where: "category", "community" %}
 	{% include open-source-list.html items=community_items %}
-</div>
-
-<h2 id="talks-and-press">Talks &amp; Press</h2>
-<div id="talks-container">
-	{%- assign talk_items = site.data.talks | where: "selected", true %}
-	{% include talks-list.html items=talk_items %}
 </div>
 
 <h2 id="sec-professional">Professional Community</h2>

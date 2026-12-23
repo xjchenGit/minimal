@@ -1,4 +1,4 @@
-# "Talks & Press" section of service.html ("Media & Talks" on the homepage until 2026-12-19). Rendered by _includes/talks-list.html.
+# "Media & Talks" page, talks.html (on the homepage until 2026-12-19, on service.html until 2026-12-23). Rendered by _includes/talks-list.html.
 # One item per topic; each `lines` entry is one occasion, on its own indented grey bullet:
 #   **<title>**
 #      • <role> · <venue> and <venue>, <tail> · <links>                    <year>
@@ -10,12 +10,14 @@
 # links with `url: soon` show as one light italic "Slides & Video coming soon"; an empty `url` hides the slot.
 # `pub` (a publications.yml id) links the title to its card on publications.html.
 # `quoted: true` puts the title in quotation marks (not used).
-# Items need `selected: true` to show. Talks newest first, press last (owner's choice, 2026-12-19).
+# `category` picks the group on talks.html (2026-12-23): `talk` (Talks & Oral Presentations) or `press` (Media & Press).
+# Items need `selected: true` to show. Newest first within each group.
 
 - title: "From Detecting In-the-Wild Deepfake Speech to Knowing Why"
+  category: talk
   lines:
     - role: "Invited Talk"
-      year: "2026"   # confirmed by the owner 2026-11-26; add a link to the event page if there is one
+      year: "2027"   # changed from 2026 by the owner, 2026-12-23; add a link to the event page if there is one
       venues:
         # AboutUs: started 2019 by Acad. Zhang Bo, Prof. Tang Jie, Prof. Li Juanzi et al.; it does not say "founded by Tsinghua University"
         - { event: "AI TIME", tail: ", an academic community founded by young CS scholars at Tsinghua Univ.", link: "https://www.aitime.cn/AboutUs#about",
@@ -24,6 +26,7 @@
   selected: true
 
 - title: "Mitigating Proxy-to-Wild Domain Gap in Deepfake Speech"
+  category: talk
   pub: "chen2026mitigating"
   lines:
     - role: "Oral Presentation"   # 12-min talk; MOE and NSTC travel grants to present at ISCSLP 2026 (honors.yml)
@@ -37,6 +40,7 @@
 # "Joint Fullband-Subband Modeling for High-Resolution SingFake Detection" (presented by a co-author).
 
 - title: "Singing Voice Graph Modeling for SingFake Detection"
+  category: talk
   pub: "chen2024singing"
   lines:
     - role: "Invited Lightning Talk"
@@ -52,7 +56,17 @@
             links: [ { name: "Slides", url: "docs/INTERSPEECH2024_SingGraph_slides.pdf" } ] }   # exported from PowerPoint by the owner, compressed with Ghostscript /ebook (4.7 MB -> 2.7 MB)
   selected: true
 
+- title: "Catching Codec-Based Deepfakes: CodecFake+ and Beyond"
+  category: press
+  lines:
+    - role: "Student Spotlight"
+      year: "2027"   # forthcoming (2026-12-23); once published, add the link and drop the "forthcoming" tail
+      venues:
+        - { event: "IEEE Signal Processing Society Newsletter", tail: " (forthcoming)" }
+  selected: true
+
 - title: "Meet the 2026 Google PhD Fellows"   # headline of the Google.org Blog post
+  category: press
   lines:
     - role: "Media Feature"
       year: "2026"

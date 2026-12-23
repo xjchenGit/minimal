@@ -1,0 +1,21 @@
+---
+page_id: talks
+title_full: "Xuanjun Chen - Talks"
+description: "Media features, invited talks, and oral presentations of Xuanjun Chen, Ph.D. candidate at National Taiwan University."
+og_url: "https://xjchen.tech/talks.html"
+og_type: profile
+---
+{%- comment -%} 2026-12-23: split out of service.html (nav: About · Publications · Honors · Talks · Service). Data: _data/talks.yml.
+default.html redirects the older links here (#media-and-talks and #talks-and-press on index.html and service.html). {%- endcomment %}
+
+<h2 id="talks-and-press">Media &amp; Talks</h2>
+<h3 class="category-header">Media &amp; Press</h3>
+<div id="press-container">
+	{%- assign press_items = site.data.talks | where: "selected", true | where: "category", "press" %}
+	{% include talks-list.html items=press_items %}
+</div>
+<h3 class="category-header">Talks &amp; Oral Presentations</h3>
+<div id="talks-container">
+	{%- assign talk_items = site.data.talks | where: "selected", true | where: "category", "talk" %}
+	{% include talks-list.html items=talk_items %}
+</div>

@@ -6,19 +6,18 @@
 	<meta http-equiv="X-UA-Compatible" content="chrome=1">
 	<script>
 		if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-		{% if page.page_id == 'about' %}// Media & Talks moved to the Service page as Talks & Press (2026-12-19); older CVs link to index.html#media-and-talks.
+		{% if page.page_id == 'about' or page.page_id == 'service' %}// Media & Talks has its own page (2026-12-23); CVs link to service#talks-and-press, older ones to index.html#media-and-talks.
 		if (location.hash === '#media-and-talks' || location.hash === '#talks-and-press') {
-			location.replace('service.html#talks-and-press');
+			location.replace('talks.html');
 		} else {% endif %}if (location.hash) {
 			// Pages always open at the top, except links to a paper card
-			// (honors -> publications.html#<pub id>) or to Talks & Press: scroll there once
+			// (honors -> publications.html#<pub id>): scroll there once
 			// fonts and author truncation have settled, so the target lands under the header.
 			var hashId = decodeURIComponent(location.hash.slice(1));
-			if (hashId === 'media-and-talks') hashId = 'talks-and-press'; // old name
 			history.replaceState(null, '', location.pathname + location.search);
 			window.addEventListener('load', function () {
 				var el = document.getElementById(hashId);
-				if (!el || !(el.classList.contains('pub-item-row') || hashId === 'talks-and-press')) return;
+				if (!el || !el.classList.contains('pub-item-row')) return;
 				(document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
 					el.scrollIntoView({ block: 'start', behavior: 'instant' });
 				});
@@ -36,8 +35,8 @@
 	{% if page.og_url %}<link rel="canonical" href="{{ page.og_url }}">{% endif %}
 	<meta property="og:type" content="{{ page.og_type | default: 'profile' }}">
 
-	<link rel="stylesheet" href="assets/css/styles.css?v=62">
-	<link rel="stylesheet" href="assets/css/header.css?v=32">
+	<link rel="stylesheet" href="assets/css/styles.css?v=63">
+	<link rel="stylesheet" href="assets/css/header.css?v=33">
 	<link rel="stylesheet" href="assets/css/logo.css?v=2">
 	<link rel="stylesheet" href="assets/css/pubs.css?v=155">
 	<link rel="stylesheet" href="assets/css/pygment_trac.css">

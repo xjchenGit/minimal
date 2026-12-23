@@ -214,7 +214,7 @@ section .pubs-note + h3.category-header {
 #academic-honors-container > ul:last-child,
 .open-source-list > ul:last-child,
 #services-container > ul:last-child,
-#talks-container > ul:last-child {
+:is(#talks-container, #press-container) > ul:last-child {
   margin-bottom: 0;
 }
 
@@ -223,7 +223,7 @@ section .pubs-note + h3.category-header {
 #academic-honors-container ul,
 .open-source-list ul,
 #services-container ul,
-#talks-container ul {
+:is(#talks-container, #press-container) ul {
   line-height: 1.5;
   padding-top: 0;
 }
@@ -233,7 +233,7 @@ section .pubs-note + h3.category-header {
 #academic-honors-container ul li,
 .open-source-list ul li,
 #services-container ul li,
-#talks-container ul li {
+:is(#talks-container, #press-container) ul li {
   margin-bottom: 8px;
 }
 
@@ -242,7 +242,7 @@ section .pubs-note + h3.category-header {
 #academic-honors-container ul li:first-child,
 .open-source-list ul li:first-child,
 #services-container ul li:first-child,
-#talks-container ul li:first-child {
+:is(#talks-container, #press-container) ul li:first-child {
   margin-top: 0;
 }
 
@@ -604,7 +604,7 @@ screen and (max-width: 480px) {
 #academic-honors-container ul,
 .open-source-list ul,
 #services-container ul,
-#talks-container ul {
+:is(#talks-container, #press-container) ul {
   list-style: none;
   padding-left: 0;
 }
@@ -616,7 +616,7 @@ screen and (max-width: 480px) {
   #academic-honors-container ul,
   .open-source-list ul,
   #services-container ul,
-  #talks-container ul {
+  :is(#talks-container, #press-container) ul {
     padding-left: 0;
   }
 }
@@ -628,7 +628,7 @@ screen and (max-width: 480px) {
 #academic-honors-container .entry-row,
 .open-source-list .entry-row,
 #services-container .entry-row,
-#talks-container .entry-row {
+:is(#talks-container, #press-container) .entry-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -642,7 +642,7 @@ screen and (max-width: 480px) {
 #academic-honors-container .entry-body,
 .open-source-list .entry-body,
 #services-container .entry-body,
-#talks-container .entry-body {
+:is(#talks-container, #press-container) .entry-body {
   order: 1;
   flex: 1;
   min-width: 0;
@@ -655,7 +655,7 @@ screen and (max-width: 480px) {
 #academic-honors-container .entry-date,
 .open-source-list .entry-date,
 #services-container .entry-date,
-#talks-container .entry-date {
+:is(#talks-container, #press-container) .entry-date {
   order: 2;
   flex-shrink: 0;
   white-space: nowrap;
@@ -669,7 +669,7 @@ screen and (max-width: 480px) {
 #academic-honors-container .entry-sep,
 .open-source-list .entry-sep,
 #services-container .entry-sep,
-#talks-container .entry-sep {
+:is(#talks-container, #press-container) .entry-sep {
   display: none;
 }
 
@@ -701,31 +701,31 @@ screen and (max-width: 480px) {
 #academic-honors-container .honor-detail,
 .open-source-list .honor-detail,
 #services-container .honor-detail,
-#talks-container .honor-detail {
+:is(#talks-container, #press-container) .honor-detail {
   font-size: 0.9em;
   color: var(--text-muted);
 }
 
 /* Media and presentations: venues on an indented grey bullet under the role + title
    (same look as .open-source-list ul.entry-bullets; the ID selectors beat #talks-container ul) */
-#talks-container ul li {
+:is(#talks-container, #press-container) ul li {
   margin-bottom: 12px;
 }
-#talks-container ul.entry-bullets {
+:is(#talks-container, #press-container) ul.entry-bullets {
   list-style: disc;
   margin: 2px 0 0;
   padding-left: 2.4em;
   color: var(--text-muted);
 }
-#talks-container ul.entry-bullets li {
+:is(#talks-container, #press-container) ul.entry-bullets li {
   margin-bottom: 0;
 }
 /* Role at the start of each occasion line ("Invited Talk · ..."): body colour, so it stands out from the grey venue */
-#talks-container .talk-role {
+:is(#talks-container, #press-container) .talk-role {
   color: var(--text-body);
 }
 /* Slides / video not posted yet: lighter and italic so it does not read as part of the venue */
-#talks-container .link-soon {
+:is(#talks-container, #press-container) .link-soon {
   font-style: italic;
   color: #aeaeb2;
   white-space: nowrap;
@@ -753,7 +753,7 @@ screen and (max-width: 480px) {
 #academic-honors-container .entry-main,
 .open-source-list .entry-main,
 #services-container .entry-main,
-#talks-container .entry-main {
+:is(#talks-container, #press-container) .entry-main {
   margin-right: 0.3em;
 }
 
@@ -764,7 +764,7 @@ screen and (max-width: 480px) {
   #academic-honors-container .entry-row,
   .open-source-list .entry-row,
   #services-container .entry-row,
-  #talks-container .entry-row {
+  :is(#talks-container, #press-container) .entry-row {
     display: inline;
   }
 
@@ -774,7 +774,7 @@ screen and (max-width: 480px) {
   #academic-honors-container .entry-date,
   .open-source-list .entry-date,
   #services-container .entry-date,
-  #talks-container .entry-date {
+  :is(#talks-container, #press-container) .entry-date {
     color: inherit;
   }
 
@@ -784,7 +784,7 @@ screen and (max-width: 480px) {
   #academic-honors-container .entry-sep,
   .open-source-list .entry-sep,
   #services-container .entry-sep,
-  #talks-container .entry-sep {
+  :is(#talks-container, #press-container) .entry-sep {
     display: inline;
   }
 
@@ -799,7 +799,7 @@ screen and (max-width: 480px) {
 /* End-of-row repo links match the blue "Name ›" links of the paper cards (.hl-links in pubs.css).
    Venue links stay plain text, like the paper links on honors rows. */
 .open-source-list a.repo-link,
-#talks-container a.repo-link {
+:is(#talks-container, #press-container) a.repo-link {
   color: var(--link);
   white-space: nowrap;
 }
@@ -810,12 +810,12 @@ screen and (max-width: 480px) {
 }
 
 .open-source-list a.repo-link:hover,
-#talks-container a.repo-link:hover {
+:is(#talks-container, #press-container) a.repo-link:hover {
   text-decoration: underline;
 }
 
 .open-source-list a.repo-link::after,
-#talks-container a.repo-link::after {
+:is(#talks-container, #press-container) a.repo-link::after {
   content: "\00a0\203A";
 }
 
