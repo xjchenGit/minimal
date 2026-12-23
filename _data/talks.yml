@@ -1,4 +1,4 @@
-# "Media & Talks" page, talks.html (on the homepage until 2026-12-19, on service.html until 2026-12-23). Rendered by _includes/talks-list.html.
+# "Outreach" page, talks.html (on the homepage until 2026-12-19, on service.html until 2026-12-23). Rendered by _includes/talks-list.html.
 # One item per topic; each `lines` entry is one occasion, on its own indented grey bullet:
 #   **<title>**
 #      • <role> · <venue> and <venue>, <tail> · <links>                    <year>
