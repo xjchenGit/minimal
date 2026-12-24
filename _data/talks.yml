@@ -20,7 +20,7 @@
   home: { rank: 2 }
   lines:
     - role: "Invited Talk"
-      year: "2027"   # changed from 2026 by the owner, 2026-12-23; add a link to the event page if there is one
+      year: "2026"   # set back from 2027 by the owner, 2026-12-24; add a link to the event page if there is one
       venues:
         # AboutUs: started 2019 by Acad. Zhang Bo, Prof. Tang Jie, Prof. Li Juanzi et al.; it does not say "founded by Tsinghua University"
         - { event: "AI TIME Community", tail: ", founded by young CS scholars at Tsinghua Univ.", link: "https://www.aitime.cn/AboutUs#about",
