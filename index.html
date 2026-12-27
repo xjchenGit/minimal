@@ -91,11 +91,11 @@ head_extra: |
 		<li>
 			<a class="exp-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
 				<span class="exp-card-logo" aria-hidden="true">{% if item.logo %}<img src="{{ item.logo }}" alt="">{% elsif item.icon %}{{ site.data.icons[item.icon] }}{% endif %}</span>
-				<span class="exp-card-name">{{ item.institution }}</span>
+				<span class="exp-card-name">{% if item.institution_mob %}<span class="desk-text">{{ item.institution }}</span><span class="mob-text">{{ item.institution_mob }}</span>{% else %}{{ item.institution }}{% endif %}</span>
 		{%- endif %}
 				<span class="exp-card-role">
 					<span class="exp-card-date">{{ item.time_desk }}</span>
-					<span>{{ item.role | escape }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}</span>
+					<span>{% if item.role_mob %}<span class="desk-text">{{ item.role | escape }}</span><span class="mob-text">{{ item.role_mob | escape }}</span>{% else %}{{ item.role | escape }}{% endif %}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}</span>
 				</span>
 		{%- if forloop.last %}
 			</a>

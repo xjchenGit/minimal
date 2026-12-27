@@ -6,9 +6,11 @@
 # - institution: Organization or University (bold, shown first)
 # - icon: (Optional) key in _data/icons.yml, shown before the institution
 # - url: Link opened by the logo card
+# - institution_mob: (Optional) shorter name shown on phones
 # - logo: (Optional) large logo image for the card; falls back to icon
 # Wording and order follow the LinkedIn profile (2026-12-27)
 # - role: Role title or degree, plain weight
+# - role_mob: (Optional) shorter role shown on phones
 # - major_desk: (Optional) Academic major for desktop view
 # - major_mob: (Optional) Academic major for mobile view
 # - location: (Optional) City, Country
@@ -37,10 +39,12 @@
 - time_desk: "Sep 2020 – Present"
   time_mob: "09/2020 – Present"
   institution: "National Taiwan University"
+  institution_mob: "National Taiwan Univ."
   icon: "ntu"
   url: "https://www.ntu.edu.tw/"
   logo: "assets/img/ntu_logo.png"
   role: "Ph.D. & M.S., College of EECS"
+  role_mob: "Ph.D. & M.S., EECS College"
   selected: true
 
 - time_desk: "Sep 2023 – Present"

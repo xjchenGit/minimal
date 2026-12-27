@@ -759,17 +759,45 @@ section h2#sec-publications {
 }
 
 @media (max-width: 768px) {
+  /* One row that swipes sideways (like yung-sung.github.io); the cut-off card at the edge shows there is more */
   #experience-container .exp-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 12px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    /* Reach (almost) to the screen edges, past the page padding */
+    margin: 0 -28px;
+    padding: 6px 28px 12px;
+  }
+
+  #experience-container .exp-cards li {
+    /* As wide as its text: the row scrolls, so nothing needs to wrap */
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  #experience-container .exp-card-name {
+    max-width: none;
+  }
+
+  /* Auto margins center the row when it fits, without cutting off the first card when it does not */
+  #experience-container .exp-cards li:first-child {
+    margin-left: auto;
+  }
+
+  #experience-container .exp-cards li:last-child {
+    margin-right: auto;
   }
 }
 
 @media (max-width: 600px) {
   #experience-container .exp-card-logo {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 10px;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 8px;
   }
 
   #experience-container .exp-card-name {
