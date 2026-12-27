@@ -74,35 +74,37 @@ head_extra: |
 	</div>
 </div>
 
-<h2 id="sec-experience">Experience</h2>
+{%- comment -%} No visible heading (user, 2026-12-27); the id stays for the side TOC {%- endcomment %}
+<div id="sec-experience" role="region" aria-label="Experience">
 <div id="experience-container">
-	<ul>
+	<ul class="exp-cards">
 		{%- assign exp_items = site.data.experience | where: "selected", true -%}
-		{%- comment -%} 2026-12-23: logo, institution, then one line per role with its date. Consecutive rows with the
-		same institution (NTU Ph.D. and M.S.) share one logo and name {%- endcomment %}
+		{%- comment -%} Logo cards in the style of yung-sung.github.io: one card per institution. Consecutive rows with
+		the same institution share one card. `gpa` and `note` stay in experience.yml, not shown {%- endcomment %}
 		{%- assign prev_inst = "" %}
 		{%- for item in exp_items %}
 		{%- if item.institution != prev_inst %}
 		{%- unless forloop.first %}
-			</div>
+			</a>
 		</li>
 		{%- endunless %}
-		<li class="exp-row">
-			<span class="exp-logo" aria-hidden="true">{% if item.icon %}{{ site.data.icons[item.icon] }}{% endif %}</span>
-			<div class="exp-body">
-				<div class="exp-inst">{{ item.institution }}</div>
+		<li>
+			<a class="exp-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+				<span class="exp-card-logo" aria-hidden="true">{% if item.logo %}<img src="{{ item.logo }}" alt="">{% elsif item.icon %}{{ site.data.icons[item.icon] }}{% endif %}</span>
+				<span class="exp-card-name">{{ item.institution }}</span>
 		{%- endif %}
-				<div class="exp-line">
-					<div class="exp-role"><span class="exp-title">{{ item.role }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}{% if item.location %}, {{ item.location }}{% endif %}</span>{% if item.gpa %} <span class="exp-extra">&middot;&nbsp;GPA {{ item.gpa }}</span>{% endif %}{% if item.note %} <span class="exp-extra">&middot;&nbsp;{{ item.note }}</span>{% endif %}</div>
-					<div class="exp-date">{{ item.time_desk }}</div>
-				</div>
+				<span class="exp-card-role">
+					<span class="exp-card-date">{{ item.time_desk }}</span>
+					<span>{{ item.role | escape }}{% if item.major_desk %} in <span class="desk-text">{{ item.major_desk }}</span><span class="mob-text">{{ item.major_mob | default: item.major_desk }}</span>{% endif %}</span>
+				</span>
 		{%- if forloop.last %}
-			</div>
+			</a>
 		</li>
 		{%- endif %}
 		{%- assign prev_inst = item.institution %}
 		{%- endfor %}
 	</ul>
+</div>
 </div>
 
 <h2 id="sec-publications">Research Highlights</h2>
