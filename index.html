@@ -106,6 +106,22 @@ head_extra: |
 	</ul>
 </div>
 </div>
+<script>
+// Logo row on phones: mark the sides that can still be scrolled, so the CSS fades them
+(function () {
+	var row = document.querySelector('#experience-container .exp-cards');
+	function update() {
+		var max = row.scrollWidth - row.clientWidth;
+		row.classList.toggle('more-left', row.scrollLeft > 2);
+		row.classList.toggle('more-right', row.scrollLeft < max - 2);
+	}
+	row.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update);
+	window.addEventListener('load', update);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+	update();
+})();
+</script>
 
 <h2 id="sec-publications">Research Highlights</h2>
 <p class="pubs-note">See all on <a href="https://scholar.google.com/citations?user=ZDVOXd4AAAAJ&hl=en" target="_blank">Google Scholar</a> or <a href="publications.html">browse&nbsp;by&nbsp;topic</a>.</p>

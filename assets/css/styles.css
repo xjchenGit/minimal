@@ -773,6 +773,23 @@ section h2#sec-publications {
     padding: 6px 28px 12px;
   }
 
+  /* Fade the side that has more to see; index.html sets the two classes while scrolling */
+  #experience-container .exp-cards.more-left,
+  #experience-container .exp-cards.more-right {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+  }
+
+  #experience-container .exp-cards.more-left {
+    --fade-l: 40px;
+  }
+
+  #experience-container .exp-cards.more-right {
+    --fade-r: 40px;
+  }
+
   #experience-container .exp-cards li {
     /* As wide as its text: the row scrolls, so nothing needs to wrap */
     flex: 0 0 auto;
