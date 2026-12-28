@@ -478,6 +478,13 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
         padding-bottom: 0;
     }
 
+    /* 50vw below includes the scrollbar, so the bar is a few px too wide where scrollbars take up space */
+    /* On html too: otherwise the browser hands body's value to the viewport and body itself does not clip */
+    html:has(body.page-publications),
+    body.page-publications {
+        overflow-x: clip;
+    }
+
     /* Publications page: top-sticky (instead of bottom-fixed) */
     body.page-publications .pubs-toc {
         position: sticky;
@@ -643,8 +650,12 @@ body.page-publications .pub-item-row[id] { scroll-margin-top: 85px; }
     transition: border-color 0.25s var(--ease);
 }
 
-.hl-item:hover {
-    border-left-color: #c7c7cc;
+/* Mouse only: soft tint that fades out to the right (after daniellin94144.github.io) */
+@media (hover: hover) {
+    .hl-item:hover {
+        border-left-color: #bccad7;
+        background: linear-gradient(90deg, rgba(0, 95, 163, 0.025), transparent 75%);
+    }
 }
 
 /* Homepage cards: venue line and links share one row; the links wrap as a block */
@@ -769,7 +780,7 @@ body.page-about h2#honors + .pubs-note + #honors-container {
 }
 
 h2#sec-publications .h2-note,
-body.page-publications h2 .h2-note {
+body.page-publications .page-title .h2-note {
     display: block;
     margin: 8px 0 0;
     font-size: 14px;
@@ -792,7 +803,7 @@ body.page-about h2#sec-service + .pubs-note {
 
 @media (max-width: 768px) {
     h2#sec-publications .h2-note,
-    body.page-publications h2 .h2-note {
+    body.page-publications .page-title .h2-note {
         font-size: 13px;
     }
 

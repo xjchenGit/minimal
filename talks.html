@@ -8,7 +8,7 @@ og_type: profile
 {%- comment -%} 2026-12-23: split out of service.html (nav: About · Publications · Honors · Service · Outreach); tab and heading renamed from Talks / Media & Talks to Outreach the same day, URL kept. Data: _data/talks.yml.
 default.html redirects the older links here (#media-and-talks and #talks-and-press on index.html and service.html). {%- endcomment %}
 
-<h2 id="talks-and-press">Outreach</h2>
+<h1 class="page-title" id="talks-and-press">Outreach</h1>
 <h3 class="category-header">Media &amp; Press</h3>
 <div id="press-container">
 	{%- assign press_items = site.data.talks | where: "selected", true | where: "category", "press" %}

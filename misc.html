@@ -10,8 +10,8 @@ sitemap: false
 	<title>Moved to honors.html and service.html</title>
 	<meta name="robots" content="noindex">
 	<link rel="canonical" href="https://xjchen.tech/honors.html">
-	<!-- 2026-11-26: Misc was split into Honors and Service. CVs link to xjchen.tech/misc (honors list), so the default is honors.html;
-	     the old #sec-open-source anchor goes to service.html. -->
+	{% comment %} 2026-11-26: Misc was split into Honors and Service. CVs link to xjchen.tech/misc (honors list), so the default is honors.html;
+	     the old #sec-open-source anchor goes to service.html. {% endcomment %}
 	<script>location.replace((location.hash === '#sec-open-source' ? 'service.html' : 'honors.html') + location.search + location.hash);</script>
 	<meta http-equiv="refresh" content="0; url=honors.html">
 </head>

@@ -19,6 +19,21 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Shown until Commissioner has loaded: Arial narrowed to the same width, so lines do not re-wrap at the swap */
+@font-face {
+  font-family: 'Commissioner Fallback';
+  font-weight: 400;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 98%;
+}
+
+@font-face {
+  font-family: 'Commissioner Fallback';
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 95%;
+}
+
 :root {
   --text-strong: #1d1d1f;
   --text-body: #424245;
@@ -32,6 +47,7 @@
   --font-sans:
     Optima,
     Commissioner,
+    "Commissioner Fallback",
     "Segoe UI",
     Arial,
     "PingFang TC",
@@ -152,6 +168,8 @@ h1 {
 
 /* Section headings: a hairline under the title separates the sections, so the gap
    above is smaller than it was without the line (80px, mobile 48px). */
+/* h1.page-title: the title of a subpage, looks exactly like an h2 */
+h1.page-title,
 h2 {
   margin-top: 56px;
   padding-bottom: 8px;
@@ -161,17 +179,20 @@ h2 {
   font-weight: 700;
 }
 
+section h1.page-title,
 section h2:first-of-type {
   margin-top: 10px;
 }
 
 /* Offset anchor-scroll for sticky top nav (~60px) */
 .hero-profile,
+h1[id],
 h2[id],
 h3.category-header[id] {
   scroll-margin-top: 80px;
 }
 
+.page-title .h2-note,
 h2 .h2-note {
   font-size: 14px;
   font-weight: normal;
@@ -182,6 +203,7 @@ h2 .h2-note {
 }
 
 @media (max-width: 600px) {
+  .page-title .h2-note,
   h2 .h2-note {
     display: block;
     margin-top: 4px;
@@ -193,8 +215,20 @@ section h3.category-header + div ul {
   margin-top: 0;
 }
 
+/* Read by search engines and screen readers only (service.html has two equal sections, no visible page title) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* A sub-header right after an h2 (Honors page) keeps the same 32px top margin as
    every other .category-header, so the first group is not squeezed against the title. */
+section h1.page-title + h3.category-header,
 section h2 + h3.category-header {
   margin-top: 32px;
 }
@@ -519,11 +553,13 @@ screen and (max-width: 960px) {
     font-size: 15px;
   }
 
+  h1.page-title,
   h2 {
     font-size: 20px;
     margin-top: 40px;
   }
 
+  section h1.page-title,
   section h2:first-of-type {
     margin-top: 32px;
     margin-bottom: 8px;
